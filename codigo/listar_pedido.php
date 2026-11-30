@@ -24,19 +24,14 @@
         <h3>Pedido <?php echo $linha['id_pedido']; ?></h3>
 
         Nome: <?php echo $linha['nome_cliente']; ?><br>
-
         CPF: <?php echo $linha['cpf_cliente']; ?><br>
-
         Mesa: <?php echo $linha['id_mesa']; ?><br>
-
         Funcionário: <?php echo $linha['id_funcionario']; ?><br>
-
         Status: <?php echo $linha['status']; ?><br>
 
         <h4>Pizzas:</h4>
 
         <?php
-
         $id_pedido = $linha['id_pedido'];
 
         $sql2 = "SELECT Pizza.nome, Pizza.valor, Itens_Pedido.quantidade
@@ -45,22 +40,16 @@
                  WHERE Itens_Pedido.id_pedido = ?";
 
         $comando2 = mysqli_prepare($conexao, $sql2);
-
         mysqli_stmt_bind_param($comando2, "i", $id_pedido);
-
         mysqli_stmt_execute($comando2);
-
         $resultado2 = mysqli_stmt_get_result($comando2);
 
         while ($pizza = mysqli_fetch_assoc($resultado2)) {
-
             echo $pizza['nome'];
             echo " - Quantidade: " . $pizza['quantidade'];
             echo " - R$ " . $pizza['valor'];
             echo "<br>";
-
         }
-
         ?>
 
         <br>
