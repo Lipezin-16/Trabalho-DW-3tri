@@ -1,41 +1,47 @@
 <?php
-    $email = $_POST['email'];
-    $senha = $_POST['senha'];
+require_once "conexao.php";
 
-    $sql = "select * from Funcionario WHERE email = '$email' AND senha = '$senha'";
-    
-    require_once "conexao.php";
-    $resultado = mysqli_query($conexao, $sql);
+$email = $_POST['email'];
+$senha = $_POST['senha'];
 
-    $quantidade = mysqli_num_rows($resultado);
-    
-    if ($quantidade == 1) {
+$sql = "SELECT * FROM Funcionario WHERE email = ?";
 
-        $linha = mysqli_fetch_array($resultado);
+$comando = mysqli_prepare($conexao, $sql);
 
-        $nome = $linha['nome'];
-        $email = $linha['email'];
-        $id_funcionario = $linha['id_funcionario'];
-            $funcao = $linha['funcao'];
+mysqli_stmt_bind_param($comando, "s", $email);
 
-        session_start();
+mysqli_stmt_execute($comando);
 
-        $_SESSION['email'] = $email;
-        $_SESSION['nome'] = $nome;
-        $_SESSION['id_funcionario'] = $id_funcionario;
-        $_SESSION['funcao'] = $funcao;
+$resultado = mysqli_stmt_get_result($comando);
 
-        if ($funcao == 1) {
-            header("Location: garcom.php");
-        }
-        else {
-            header("Location: caixa.php");
-        }
+$linha = mysqli_fetch_array($resultado);
+
+if ($linha && password_verify($senha, $linha['senha'])) {
+
+    $nome = $linha['nome'];
+    $email = $linha['email'];
+    $id_funcionario = $linha['id_funcionario'];
+    $funcao = $linha['funcao'];
+
+    session_start();
+
+    $_SESSION['email'] = $email;
+    $_SESSION['nome'] = $nome;
+    $_SESSION['id_funcionario'] = $id_funcionario;
+    $_SESSION['funcao'] = $funcao;
+
+    if ($funcao == 1) {
+        header("Location: garcom.php");
+    } else {
+        header("Location: caixa.php");
     }
-    else {
+
+} else {
+
     echo "<script>
         alert('Email ou senha incorretos!');
         window.location.href = 'index.php';
     </script>";
+
 }
 ?>
