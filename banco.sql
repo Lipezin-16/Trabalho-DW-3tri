@@ -1,24 +1,25 @@
+
 CREATE DATABASE Banco_pizzaria;
 USE Banco_pizzaria;
 
 CREATE TABLE Funcionario( 
-id_funcionario INT PRIMARY KEY AUTO_INCREMENT,
-nome VARCHAR(50) NOT NULL,
-cpf CHAR(11) NOT NULL UNIQUE,
-funcao BOOLEAN NOT NULL,
-email varchar(100) NOT NULL,
-senha varchar(15) not null 
+    id_funcionario INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    cpf CHAR(11) NOT NULL UNIQUE,
+    funcao BOOLEAN NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    senha VARCHAR(15) NOT NULL 
 );
 
 CREATE TABLE Pizza(
-id_pizza INT PRIMARY KEY AUTO_INCREMENT,
-nome VARCHAR(50) NOT NULL,
-valor decimal(4,2) not null
+    id_pizza INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    valor DECIMAL(4,2) NOT NULL
 );
 
 CREATE TABLE Mesa(
-id_mesa int primary key auto_increment,
-nome varchar(10) not null
+    id_mesa INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(10) NOT NULL
 );
 
 CREATE TABLE Pedido(
@@ -27,6 +28,7 @@ CREATE TABLE Pedido(
     cpf_cliente CHAR(11) NOT NULL,
     id_mesa INT NOT NULL,
     id_funcionario INT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'Pendente',
 
     FOREIGN KEY (id_mesa) REFERENCES Mesa(id_mesa),
     FOREIGN KEY (id_funcionario) REFERENCES Funcionario(id_funcionario)
@@ -35,10 +37,10 @@ CREATE TABLE Pedido(
 CREATE TABLE Itens_Pedido(
     id_item INT PRIMARY KEY AUTO_INCREMENT,
     id_pedido INT NOT NULL,
-    id_pizza int NOT NULL,
+    id_pizza INT NOT NULL,
     quantidade INT NOT NULL,
 
-    FOREIGN KEY (id_pedido) references Pedido(id_pedido),
+    FOREIGN KEY (id_pedido) REFERENCES Pedido(id_pedido),
     FOREIGN KEY (id_pizza) REFERENCES Pizza(id_pizza)
 );
 
@@ -47,9 +49,9 @@ CREATE TABLE Pagamento(
     id_pedido INT NOT NULL,
     forma_pagamento VARCHAR(30) NOT NULL,
     valor_pago DECIMAL(10,2) NOT NULL,
-    valor_pagamdo DECIMAL(10,2) NOT NULL,
-    data_pagamento TIMESTAMP,
-    comprovante varchar(150) not null,
+    valor_recebido DECIMAL(10,2) NOT NULL,
+    data_pagamento TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    comprovante VARCHAR(150) NOT NULL,
 
     FOREIGN KEY (id_pedido) REFERENCES Pedido(id_pedido)
 );
@@ -61,6 +63,7 @@ INSERT INTO Funcionario (nome, cpf, funcao, email, senha) VALUES
 ('Ana Costa', '45678901234', 0, 'ana@gmail.com', '123'),
 ('Lucas Oliveira', '56789012345', 0, 'lucas@gmail.com', '123'),
 ('Julia Alves', '67890123456', 0, 'julia@gmail.com', '123');
+
 INSERT INTO Pizza (nome, valor) VALUES
 ('Mussarela', 35.00),
 ('Calabresa', 38.00),
@@ -101,6 +104,7 @@ INSERT INTO Pedido (nome_cliente, cpf_cliente, id_mesa, id_funcionario) VALUES
 ('Roberto Alves', '33344455566', 3, 3),
 ('Mariana Costa', '44455566677', 4, 1),
 ('Gabriel Souza', '55566677788', 5, 2);
+
 INSERT INTO Itens_Pedido (id_pedido, id_pizza, quantidade) VALUES
 (1, 1, 2),
 (2, 3, 1),

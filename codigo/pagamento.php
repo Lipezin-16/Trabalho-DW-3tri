@@ -31,6 +31,7 @@ if (isset($_POST['pagar'])) {
 
     $forma = $_POST['forma_pagamento'];
     $recebido = $_POST['valor_recebido'];
+
     if ($recebido < $total) {
 
         echo "<script>alert('Valor insuficiente!');</script>";
@@ -46,10 +47,16 @@ if (isset($_POST['pagar'])) {
 
         move_uploaded_file($caminho_temporario, $caminho_destino);
 
-        $sql = "INSERT INTO Pagamento (id_pedido, forma_pagamento, valor_pago, valor_pagamdo, comprovante) VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO Pagamento (id_pedido, forma_pagamento, valor_pago, valor_recebido, comprovante) VALUES (?, ?, ?, ?, ?)";
 
         $comando = mysqli_prepare($conexao, $sql);
         mysqli_stmt_bind_param($comando, "isdds", $id, $forma, $total, $recebido, $novo_nome);
+        mysqli_stmt_execute($comando);
+
+        $sql = "UPDATE Pedido SET status = 'Pago' WHERE id_pedido = ?";
+
+        $comando = mysqli_prepare($conexao, $sql);
+        mysqli_stmt_bind_param($comando, "i", $id);
         mysqli_stmt_execute($comando);
 
         echo "<script>
@@ -88,8 +95,10 @@ if (isset($_POST['pagar'])) {
 
         Valor recebido: <br>
         <input type="number" name="valor_recebido"> <br><br>
+
         Comprovante: <br>
         <input type="file" name="comprovante"> <br><br>
+
         <input type="submit" name="pagar" value="Finalizar pagamento">
 
     </form>

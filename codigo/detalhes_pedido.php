@@ -1,9 +1,13 @@
-
 <?php
 session_start();
 
 if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 0) {
     header("Location: index.php");
+}
+if (isset($_GET['valor'])) {
+    $valor = $_GET['valor'];
+} else {
+    $valor = "";
 }
 ?>
 
@@ -62,7 +66,6 @@ if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 0) {
         ?>
 
     </table>
-    // vi no gustavo guanabara ksksk
     <h3>Valor Total: R$ <?php echo number_format($total, 2, ',', '.'); ?></h3>
     <br>
 
