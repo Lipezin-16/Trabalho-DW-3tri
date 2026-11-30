@@ -3,8 +3,6 @@
 <html>
 <head>
     <title>Faça seu pedido</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -28,30 +26,49 @@
 
         Pedido:
         <select name="id_pedido">
+
             <?php while ($linha = mysqli_fetch_assoc($resultado)) { ?>
+
                 <option value="<?php echo $linha['id_pedido']; ?>">
                     <?php echo $linha['id_pedido']; ?>
                 </option>
+
             <?php } ?>
+
         </select>
 
-        <br><br>
+        <h3>Escolha as pizzas:</h3>
 
-        Pizza:
-        <select name="id_pizza">
-            <?php while ($linha = mysqli_fetch_assoc($resultado2)) { ?>
-                <option value="<?php echo $linha['id_pizza']; ?>">
-                    <?php echo $linha['nome']; ?>
-                </option>
-            <?php } ?>
-        </select>
+        <?php while ($linha = mysqli_fetch_assoc($resultado2)) { ?>
 
-        <br><br>
+            <div>
 
-        Quantidade:
-        <input type="number" name="quantidade">
+                <img src="fotos_pizzas/fotos_pizzas/<?php echo $linha['id_pizza']; ?>.jpg"
+     width="150" height="120">
+                <br>
 
-        <br><br>
+                <input type="checkbox"
+                       name="id_pizza[]"
+                       value="<?php echo $linha['id_pizza']; ?>">
+
+                <?php echo $linha['nome']; ?>
+
+                - R$ <?php echo $linha['valor']; ?>
+
+                <br>
+
+                Quantidade:
+
+                <input type="number"
+                       name="quantidade[<?php echo $linha['id_pizza']; ?>]"
+                       min="1"
+                       value="1">
+
+            </div>
+
+            <br>
+
+        <?php } ?>
 
         <input type="submit" value="Fazer pedido">
 
@@ -59,4 +76,3 @@
 
 </body>
 </html>
-
