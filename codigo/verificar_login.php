@@ -1,4 +1,7 @@
 <?php
+
+session_start();
+
 require_once "conexao.php";
 
 $email = $_POST['email'];
@@ -16,21 +19,14 @@ $resultado = mysqli_stmt_get_result($comando);
 
 $linha = mysqli_fetch_array($resultado);
 
-if ($linha && password_verify($senha, $linha['senha'])) {
+if ($linha && $senha == $linha['senha']) {
 
-    $nome = $linha['nome'];
-    $email = $linha['email'];
-    $id_funcionario = $linha['id_funcionario'];
-    $funcao = $linha['funcao'];
+    $_SESSION['email'] = $linha['email'];
+    $_SESSION['nome'] = $linha['nome'];
+    $_SESSION['id_funcionario'] = $linha['id_funcionario'];
+    $_SESSION['funcao'] = $linha['funcao'];
 
-    session_start();
-
-    $_SESSION['email'] = $email;
-    $_SESSION['nome'] = $nome;
-    $_SESSION['id_funcionario'] = $id_funcionario;
-    $_SESSION['funcao'] = $funcao;
-
-    if ($funcao == 1) {
+    if ($linha['funcao'] == 1) {
         header("Location: garcom.php");
     } else {
         header("Location: caixa.php");
@@ -44,4 +40,5 @@ if ($linha && password_verify($senha, $linha['senha'])) {
     </script>";
 
 }
+
 ?>
