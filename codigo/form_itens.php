@@ -3,76 +3,125 @@
 <html>
 <head>
     <title>Faça seu pedido</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .caixa {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 1100px;
+            margin: auto;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        .pizzas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pizza {
+            width: 200px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #fff;
+        }
+
+        .pizza img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        input[type=submit] {
+            background-color: #234b75;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+
 </head>
 <body>
 
-    <h1>Faça seu pedido</h1>
+    <h1>Escolha suas pizzas</h1>
 
     <?php
     require_once "conexao.php";
 
-    $sql = "SELECT * FROM Pedido";
+    $id_pedido = $_GET['id_pedido'];
+
+    $sql = "SELECT * FROM Pizza";
     $comando = mysqli_prepare($conexao, $sql);
     mysqli_stmt_execute($comando);
     $resultado = mysqli_stmt_get_result($comando);
-
-    $sql2 = "SELECT * FROM Pizza";
-    $comando2 = mysqli_prepare($conexao, $sql2);
-    mysqli_stmt_execute($comando2);
-    $resultado2 = mysqli_stmt_get_result($comando2);
     ?>
 
-    <form action="salvar_itens.php" method="POST">
+    <div class="caixa">
 
-        Pedido:
-        <select name="id_pedido">
+        <form action="salvar_itens.php" method="POST">
 
-            <?php while ($linha = mysqli_fetch_assoc($resultado)) { ?>
+            <input type="hidden" name="id_pedido"
+                   value="<?php echo $id_pedido; ?>">
 
-                <option value="<?php echo $linha['id_pedido']; ?>">
-                    <?php echo $linha['id_pedido']; ?>
-                </option>
+            <div class="pizzas">
 
-            <?php } ?>
+                <?php while ($linha = mysqli_fetch_assoc($resultado)) { ?>
 
-        </select>
+                    <div class="pizza">
 
-        <h3>Escolha as pizzas:</h3>
+                        <img src="fotos_pizzas/fotos_pizzas/<?php echo $linha['id_pizza']; ?>.jpg">
 
-        <?php while ($linha = mysqli_fetch_assoc($resultado2)) { ?>
+                        <br><br>
 
-            <div>
+                        <input type="checkbox"
+                               name="id_pizza[]"
+                               value="<?php echo $linha['id_pizza']; ?>">
 
-                <img src="fotos_pizzas/fotos_pizzas/<?php echo $linha['id_pizza']; ?>.jpg"
-     width="150" height="120">
-                <br>
+                        <?php echo $linha['nome']; ?>
 
-                <input type="checkbox"
-                       name="id_pizza[]"
-                       value="<?php echo $linha['id_pizza']; ?>">
+                        <br><br>
 
-                <?php echo $linha['nome']; ?>
+                        R$ <?php echo $linha['valor']; ?>
 
-                - R$ <?php echo $linha['valor']; ?>
+                        <br><br>
 
-                <br>
+                        Quantidade:
 
-                Quantidade:
+                       <input type="number"
+       name="quantidade[<?php echo $linha['id_pizza']; ?>]"
+       min="1"
+       placeholder="Qtd."
+       style="width: 60px;">
 
-                <input type="number"
-                       name="quantidade[<?php echo $linha['id_pizza']; ?>]"
-                       min="1"
-                       value="1">
+                    </div>
+
+                <?php } ?>
 
             </div>
 
             <br>
 
-        <?php } ?>
+            <input type="submit" value="Finalizar pedido">
 
-        <input type="submit" value="Fazer pedido">
+        </form>
 
-    </form>
+    </div>
 
 </body>
 </html>

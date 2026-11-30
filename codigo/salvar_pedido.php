@@ -1,7 +1,6 @@
-
 <?php
 
-require_once("conexao.php");
+require_once "conexao.php";
 
 $nome_cliente = $_POST['nome_cliente'];
 $cpf_cliente = $_POST['cpf_cliente'];
@@ -17,9 +16,10 @@ mysqli_stmt_bind_param($comando, "ssii", $nome_cliente, $cpf_cliente, $id_mesa, 
 
 mysqli_stmt_execute($comando);
 
-echo "Pedido cadastrado com sucesso!";
+$id_pedido = mysqli_insert_id($conexao);
 
-echo "<br><br>";
+echo "<h1>Pedido cadastrado com sucesso!</h1>";
 
+echo "<a href='form_itens.php?id_pedido=$id_pedido'>Escolher pizzas</a>";
 
 ?>

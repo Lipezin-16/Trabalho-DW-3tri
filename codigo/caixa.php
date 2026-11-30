@@ -21,7 +21,7 @@ if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 0) {
     <p>Voce esta na area do caixa</p>
     <br>
     <H2>Consultar pedidos</H2>
-    <a href="list-pedido.php">Pedidos</a> <br>
+    <a href="listar_pedido.php">Pedidos</a> <br>
     <h2>Sair</h2>
     <a href="index.php">Sair</a>
 </body>

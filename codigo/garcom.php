@@ -17,8 +17,8 @@ if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 1) {
 <body>
     <h1>Area do Garçon</h1>
     <br>
-    <a href="list-pedido">listar pedidos</a>
+    <a href="listar_pedido.php">listar pedidos</a>
     <br> <br>
-    <a href="cad-pedido.php">Cadastro de pedidos</a>
+    <a href="form_pedido.php">Cadastro de pedidos</a>
 </body>
 </html>

@@ -34,7 +34,7 @@
 
     <br><br>
 
-    <a href="listar_pedidos.php">Voltar aos pedidos</a>
+    <a href="listar_pedido.php">Voltar aos pedidos</a>
 
 </body>
 </html>

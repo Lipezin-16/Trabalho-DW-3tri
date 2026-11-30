@@ -30,6 +30,6 @@ mysqli_stmt_bind_param($comando, "i", $id);
 
 mysqli_stmt_execute($comando);
 
-header("Location: list-pedido.php");
+header("Location: listar_pedido.php");
 
 ?>
