@@ -3,6 +3,11 @@ session_start();
 if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 0) {
     header("Location: index.php");
 }
+if (isset($_GET['valor'])) {
+    $valor = $_GET['valor'];
+} else {
+    $valor = "";
+}
 ?>
 
 <!DOCTYPE html>
@@ -15,6 +20,19 @@ if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 0) {
 <body>
 
     <h2>Lista de Pedidos</h2>
+    <form action="list-pedidos.php">
+
+    Nome ou CPF do cliente: <br>
+
+    <input type="text" name="valor" value="<?php echo $valor; ?>">
+
+    <br><br>
+
+    <input type="submit" value="Pesquisar">
+
+</form>
+
+<br>
 
     <table>
         <tr>
@@ -31,10 +49,26 @@ if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 0) {
 
         require_once "conexao.php";
 
-        $sql = "SELECT Pedido.*, Mesa.nome AS mesa, Funcionario.nome AS garcom
-        FROM Pedido
-        INNER JOIN Mesa ON Pedido.id_mesa = Mesa.id_mesa
-        INNER JOIN Funcionario ON Pedido.id_funcionario = Funcionario.id_funcionario";
+        if ($valor != "") {
+
+    $valor = "%" . $valor . "%";
+
+    $sql = "SELECT Pedido.*, Mesa.nome AS mesa, Funcionario.nome AS garcom FROM Pedido INNER JOIN Mesa ON Pedido.id_mesa = Mesa.id_mesa INNER JOIN Funcionario ON Pedido.id_funcionario = Funcionario.id_funcionario WHERE Pedido.nome_cliente LIKE ? OR Pedido.cpf_cliente LIKE ?";
+
+    $comando = mysqli_prepare($conexao, $sql);
+
+    mysqli_stmt_bind_param($comando, "ss", $valor, $valor);
+
+} else {
+
+    $sql = "SELECT Pedido.*, Mesa.nome AS mesa, Funcionario.nome AS garcom FROM Pedido INNER JOIN Mesa ON Pedido.id_mesa = Mesa.id_mesa INNER JOIN Funcionario ON Pedido.id_funcionario = Funcionario.id_funcionario";
+
+    $comando = mysqli_prepare($conexao, $sql);
+}
+
+mysqli_stmt_execute($comando);
+
+$resultados = mysqli_stmt_get_result($comando);
 
         $resultados = mysqli_query($conexao, $sql);
 

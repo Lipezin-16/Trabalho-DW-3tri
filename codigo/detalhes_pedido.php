@@ -4,11 +4,6 @@ session_start();
 if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 0) {
     header("Location: index.php");
 }
-if (isset($_GET['valor'])) {
-    $valor = $_GET['valor'];
-} else {
-    $valor = "";
-}
 ?>
 
 <!DOCTYPE html>
