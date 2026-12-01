@@ -18,8 +18,9 @@ mysqli_stmt_execute($comando);
 
 $id_pedido = mysqli_insert_id($conexao);
 
-echo "<h1>Pedido cadastrado com sucesso!</h1>";
-
-echo "<a href='form_itens.php?id_pedido=$id_pedido'>Escolher pizzas</a>";
+        echo "<script>
+            alert('Cliente cadastrado');
+            window.location.href = 'form_itens.php';
+        </script>";
 
 ?>

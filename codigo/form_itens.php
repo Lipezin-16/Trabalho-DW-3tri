@@ -1,60 +1,19 @@
+<?php
+session_start();
 
+if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 1) {
+    header("Location: index.php");
+}
+?>
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Faça seu pedido</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            background-color: #f2f2f2;
-            padding: 20px;
-        }
-
-        h1 {
-            text-align: center;
-        }
-
-        .caixa {
-            background-color: white;
-            padding: 20px;
-            border-radius: 12px;
-            max-width: 1100px;
-            margin: auto;
-            box-shadow: 0 2px 10px #ccc;
-        }
-
-        .pizzas {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .pizza {
-            width: 200px;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            background-color: #fff;
-        }
-
-        .pizza img {
-            width: 100%;
-            height: 140px;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-
-        input[type=submit] {
-            background-color: #234b75;
-            color: white;
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            width: 100%;
-        }
-    </style>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>faça seu pedido</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+ <link rel="stylesheet" href="style.css">
 
 </head>
 <body>

@@ -1,4 +1,10 @@
+<?php
+session_start();
 
+if (!isset($_SESSION['funcao']) || $_SESSION['funcao'] != 1) {
+    header("Location: index.php");
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -64,6 +70,9 @@ require_once("conexao.php");
             $comando = mysqli_prepare($conexao, $sql);
             mysqli_stmt_execute($comando);
             $resultado = mysqli_stmt_get_result($comando);
+            $sql = "SELECT * FROM Funcionario WHERE funcao = 1";
+
+            $resultado = mysqli_query($conexao, $sql);
 
             while ($funcionario = mysqli_fetch_assoc($resultado)) {
             ?>
@@ -71,11 +80,10 @@ require_once("conexao.php");
                 <option value="<?php echo $funcionario['id_funcionario']; ?>">
                     <?php echo $funcionario['nome']; ?>
                 </option>
-
+            
             <?php
             }
             ?>
-
         </select>
 
         <br><br>

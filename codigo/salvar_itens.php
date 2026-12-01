@@ -9,7 +9,11 @@ if (isset($_POST['id_pizza'])) {
     $pizzas = $_POST['id_pizza'];
     $quantidades = $_POST['quantidade'];
 
-    foreach ($pizzas as $id_pizza) {
+    $i = 0;
+
+    while ($i < count($pizzas)) {
+
+        $id_pizza = $pizzas[$i];
 
         $quantidade = $quantidades[$id_pizza];
 
@@ -17,15 +21,15 @@ if (isset($_POST['id_pizza'])) {
             $quantidade = 1;
         }
 
-        $sql = "INSERT INTO Itens_Pedido (id_pedido, id_pizza, quantidade)
-                VALUES (?, ?, ?)";
+        $sql = "INSERT INTO Itens_Pedido (id_pedido, id_pizza, quantidade) VALUES (?, ?, ?)";
 
         $comando = mysqli_prepare($conexao, $sql);
 
-        mysqli_stmt_bind_param($comando, "iii",
-            $id_pedido, $id_pizza, $quantidade);
+        mysqli_stmt_bind_param($comando, "iii", $id_pedido, $id_pizza, $quantidade);
 
         mysqli_stmt_execute($comando);
+
+        $i++;
     }
 }
 
